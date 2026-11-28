@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 
 namespace {
     
@@ -88,6 +89,14 @@ int ParkingSystem::occupiedCount() const {
 }
 int ParkingSystem::capacity() const { return static_cast<int>(spots_.size()); }
 const std::vector<ParkingSpot>& ParkingSystem::spots() const { return spots_; }
+void ParkingSystem::printStatus() const {
+    std::cout << "Available: " << available() << "/" << capacity() << '\n';
+
+    for (const auto& spot : spots_) {
+        std::cout << "Spot " << spot.number << ": "
+                  << (spot.occupied() ? spot.plate : "Available") << '\n';
+    }
+}
 
 bool ParkingSystem::save(const std::string& path) const {
     std::ofstream out(path, std::ios::trunc);

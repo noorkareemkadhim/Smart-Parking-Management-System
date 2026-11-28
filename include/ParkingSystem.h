@@ -102,6 +102,10 @@ public:
  * @return Constant reference to the list of parking spots.
  */
     const std::vector<ParkingSpot>& spots() const;
+        /**
+     * @brief Prints the current parking status to standard output.
+     */
+    void printStatus() const;
     /**
  * @brief Saves parking data to a file.
  * @param path Path to the file where data will be saved.

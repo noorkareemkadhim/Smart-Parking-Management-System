@@ -35,10 +35,8 @@ int main() {
             bool ok = choice == 1 ? parking.park(plate) : parking.remove(plate);
             std::cout << (ok ? "Operation successful.\n" : "Operation failed. Check plate or capacity.\n");
             if (ok && !parking.save("parking_data.txt")) std::cout << "Warning: could not save data.\n";
-        } else if (choice == 3) {
-            std::cout << "Available: " << parking.available() << "/" << parking.capacity() << '\n';
-            for (const auto& spot : parking.spots())
-                std::cout << "Spot " << spot.number << ": " << (spot.occupied() ? spot.plate : "Available") << '\n';
+       } else if (choice == 3) {
+    parking.printStatus();
         } else if (choice == 4) {
             
 std::cout << "1. Hourly Pricing\n";

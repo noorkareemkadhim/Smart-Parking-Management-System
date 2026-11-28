@@ -23,3 +23,16 @@ TEST(PricingTest, InvalidParkingHours) {
 
     EXPECT_THROW(pricing.calculate(0), std::invalid_argument);
 }
+TEST(ParkingSystemTest, PrintStatusOutput) {
+    ParkingSystem p(2);
+    ASSERT_TRUE(p.park("ABC123"));
+
+    testing::internal::CaptureStdout();
+    p.printStatus();
+    std::string output = testing::internal::GetCapturedStdout();
+
+    EXPECT_EQ(output,
+              "Available: 1/2\n"
+              "Spot 1: ABC123\n"
+              "Spot 2: Available\n");
+}
